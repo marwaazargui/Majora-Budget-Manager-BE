@@ -1,125 +1,100 @@
-# MAJORA – Personal Expense Tracker
+# Expense Tracker
 
-## Person 2: Analytics, Categories and Budget Management
+C++ backend (Crow API + rapidcsv storage) with a React dashboard.
 
-### Project Description
+```
+React website (Vite, :5173) --/api--> C++ server (Crow, :18080) --> data/expenses.csv
+```
 
-This module is responsible for financial calculations,
-expense categories, budget management and spending statistics
-within the MAJORA Personal Expense Tracker.
+## Who built what
 
-### 1. Analytics
+| Person | C++ files | What it does |
+|---|---|---|
+| 1 | `ExpenseManager`, `CsvManager`, `Validation` | add / edit / delete / display expenses, CSV save & load, input validation, file errors |
+| 2 | `Analytics`, `BudgetManager`, `CategoryManager`, `SettingsStorage` | totals, monthly + category spending, biggest category, average, budgets and warnings, sorting, categories |
+| 3 | `ApiService`, `ReportManager`, `Serializer`, `JsonUtil`, `server/main.cpp`, `frontend/` | API routes, JSON, monthly + summary reports, date filtering, React website |
 
-The Analytics module provides:
+## Requirements
 
-- Calculate total expenses.
-- Calculate monthly expenses.
-- Calculate average transaction amount.
-- Calculate spending per category.
-- Identify the biggest spending category.
-- Generate monthly financial summaries.
-- Sort expenses by amount.
+- A C++17 compiler (Visual Studio 2022, GCC 9+ or Clang 10+)
+- CMake 3.16+
+- Git (CMake downloads rapidcsv, Crow and Asio the first time you configure, so you need internet once)
+- Node.js 18+ (for the website)
 
-### 2. Category Management
+## Build and test the C++ part
 
-The CategoryManager module provides:
+```bash
+cmake -S . -B build
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+```
 
-- Display default categories.
-- Add custom categories.
-- Remove categories.
-- Check whether a category exists.
+Binaries end up in `build/bin/` (on Windows/Visual Studio: `build/bin/Release/`).
+Skip the web server with `-DBUILD_SERVER=OFF`.
 
-Default categories:
+## Run the whole application
 
-- Food
-- Transport
-- Shopping
-- Bills
-- Entertainment
-- Healthcare
-- Other
+1. Optional demo data (28 transactions in Nov 2026 like the mock-ups):
+   ```bash
+   cp data/sample/*.csv data/        # Windows: copy data\sample\*.csv data\
+   ```
+2. Start the API from the repository root:
+   ```bash
+   ./build/bin/expense_server                 # Windows: build\bin\Release\expense_server.exe
+   ```
+   Options: `--data <folder>` (default `data`) and `--port <number>` (default `18080`).
+3. Start the website in a second terminal:
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+4. Open http://localhost:5173
 
-### 3. Budget Management
+Your own data is saved in `data/expenses.csv`, `data/categories.csv` and `data/budgets.csv`
+(these are git-ignored; only `data/sample/` is committed).
 
-The BudgetManager module provides:
+## API
 
-- Set monthly budgets.
-- Set category budgets.
-- Calculate remaining budget.
-- Calculate budget usage percentage.
-- Display budget warnings.
-- Check category budget limits.
+Every response is JSON (`{"error": "..."}` on problems) except the CSV export.
+Months are `YYYY-MM`, dates `YYYY-MM-DD`. If `month` is left out, the newest month with data is used.
 
-### Technologies
+| Method & path | Purpose |
+|---|---|
+| `GET /api/health` | server status |
+| `GET /api/expenses?month=&from=&to=&category=&search=&sort=` | list. `sort`: `date_desc` (default), `date_asc`, `amount_desc`, `amount_asc` |
+| `GET /api/expenses/{id}` | one expense |
+| `POST /api/expenses` | `{amount, category, description, date}` -> 201 |
+| `PUT /api/expenses/{id}` | same body, replaces the expense |
+| `DELETE /api/expenses/{id}` | delete |
+| `GET /api/categories` | list |
+| `POST /api/categories` | `{name}` |
+| `DELETE /api/categories?name=` | refused (409) while expenses still use it |
+| `GET /api/budget?month=` | monthly budget, spent, remaining, status, per-category budgets |
+| `PUT /api/budget` | `{month, amount}` (0 removes the budget) |
+| `PUT /api/budget/category` | `{category, amount, month}` (0 removes it) |
+| `GET /api/months` | months that have expenses, newest first |
+| `GET /api/dashboard?month=` | everything the dashboard shows |
+| `GET /api/analytics/categories?month=` | spending per category |
+| `GET /api/analytics/monthly?end=&months=` | totals for up to 24 months, oldest first |
+| `GET /api/reports/monthly?month=` | monthly summary report |
+| `GET /api/reports/summary` | overall summary report |
+| `GET /api/reports/export?month=` | CSV download (all expenses if no month) |
 
-- C++17
-- Standard C++ Library
-- Vectors
-- Structs
-- Functions
-- Classes
-- Loops and conditions
-- Maps
-- Sorting
+Status codes: 200/201 ok, 400 invalid input, 404 unknown id/category/URL, 405 wrong method,
+409 conflict (duplicate or category in use), 500 server/file error,
+503 data files unreadable (changes are blocked so your file is never overwritten).
 
-### Date Format
+## Project layout
 
-All expense dates must use:
+```
+include/   headers (shared Expense.h)
+src/       C++ modules (all built into the "core" library)
+server/    Crow web server (main.cpp)
+tests/     test_person1.cpp, test_person2.cpp, test_person3.cpp
+frontend/  React + Vite website
+data/      your data (git-ignored) and data/sample/
+docs/      GITHUB_GUIDE.md
+```
 
-YYYY-MM-DD
-
-Monthly calculations use:
-
-YYYY-MM
-
-Example:
-
-2026-11
-
-### Compilation
-
-Create a build folder:
-
-mkdir build
-
-Navigate to it:
-
-cd build
-
-Configure the project:
-
-cmake ..
-
-Compile:
-
-cmake --build .
-
-Run the generated executable.
-
-### Integration with Other Members
-
-This module receives expense records through a shared
-vector of Expense structures.
-
-The Expense structure must be identical to the one
-used by Person 1.
-
-The Analytics and BudgetManager modules can be connected
-to Person 3's Crow API.
-
-### Important Integration Notes
-
-The current budget information is stored in memory.
-
-To preserve budgets after restarting the application,
-budget information should eventually be saved through
-the shared CSV file management system.
-
-### Author
-
-MAJORA – Person 2
-
-Responsibilities:
-- Analytics
-- Category Management
-- Budget Management
+Contributing / uploading to GitHub: see [docs/GITHUB_GUIDE.md](docs/GITHUB_GUIDE.md).

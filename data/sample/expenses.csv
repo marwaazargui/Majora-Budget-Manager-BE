@@ -1,0 +1,59 @@
+id,amount,category,description,date
+1,171.00,Food,Groceries,2026-06-04
+2,96.90,Transport,Transport,2026-06-09
+3,85.50,Shopping,Shopping,2026-06-14
+4,125.40,Bills,Bills,2026-06-20
+5,57.00,Entertainment,Entertainment,2026-06-24
+6,34.20,Others,Other,2026-06-27
+7,192.00,Food,Groceries,2026-07-04
+8,108.80,Transport,Transport,2026-07-09
+9,96.00,Shopping,Shopping,2026-07-14
+10,140.80,Bills,Bills,2026-07-20
+11,64.00,Entertainment,Entertainment,2026-07-24
+12,38.40,Others,Other,2026-07-27
+13,216.00,Food,Groceries,2026-08-04
+14,122.40,Transport,Transport,2026-08-09
+15,108.00,Shopping,Shopping,2026-08-14
+16,158.40,Bills,Bills,2026-08-20
+17,72.00,Entertainment,Entertainment,2026-08-24
+18,43.20,Others,Other,2026-08-27
+19,258.00,Food,Groceries,2026-09-04
+20,146.20,Transport,Transport,2026-09-09
+21,129.00,Shopping,Shopping,2026-09-14
+22,189.20,Bills,Bills,2026-09-20
+23,86.00,Entertainment,Entertainment,2026-09-24
+24,51.60,Others,Other,2026-09-27
+25,333.69,Food,Groceries,2026-10-04
+26,189.09,Transport,Transport,2026-10-09
+27,166.84,Shopping,Shopping,2026-10-14
+28,244.71,Bills,Bills,2026-10-20
+29,111.23,Entertainment,Entertainment,2026-10-24
+30,66.74,Others,Other,2026-10-27
+31,60.00,Transport,Monthly bus pass,2026-11-01
+32,42.50,Food,Takeaway,2026-11-02
+33,30.00,Entertainment,Streaming,2026-11-02
+34,85.00,Bills,Internet & phone,2026-11-03
+35,25.00,Others,Stationery,2026-11-03
+36,71.60,Food,Supermarket,2026-11-04
+37,59.90,Shopping,Sneakers,2026-11-05
+38,45.00,Bills,Water bill,2026-11-05
+39,39.80,Food,Bakery & fruit,2026-11-06
+40,15.00,Others,Donation,2026-11-06
+41,45.50,Transport,Fuel,2026-11-07
+42,51.20,Food,Restaurant dinner,2026-11-08
+43,40.00,Entertainment,Bowling,2026-11-08
+44,39.80,Shopping,Books,2026-11-09
+45,30.00,Others,Haircut,2026-11-09
+46,64.30,Food,Weekly groceries,2026-11-10
+47,52.50,Transport,Taxi,2026-11-11
+48,42.10,Food,Pizza night,2026-11-12
+49,35.80,Entertainment,Concert ticket,2026-11-12
+50,48.00,Transport,Train ticket,2026-11-13
+51,42.00,Shopping,Phone case,2026-11-13
+52,58.40,Food,Groceries,2026-11-14
+53,25.00,Others,Gift,2026-11-14
+54,15.00,Entertainment,Movie night,2026-11-15
+55,120.00,Bills,Electricity bill,2026-11-16
+56,45.90,Shopping,New headphones,2026-11-17
+57,4.00,Transport,Bus ticket,2026-11-18
+58,12.50,Food,Lunch at cafe,2026-11-19

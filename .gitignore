@@ -1,27 +1,22 @@
-
-# Visual Studio
-.vs/
-*.user
-*.suo
-*.userosscache
-*.sln.docstates
-
-# CMake generated files
-out/
+# build output
 build/
+out/
 cmake-build-*/
-
-# Compiled files
 *.exe
-*.dll
-*.obj
-*.lib
 *.pdb
+*.obj
+*.o
+*.a
 
-# IDE files
+# IDE folders
+.vs/
 .vscode/
 .idea/
 
-# Operating system
-.DS_Store
-Thumbs.db
+# frontend
+frontend/node_modules/
+frontend/dist/
+
+# your real data (the sample files in data/sample/ ARE committed)
+/data/*.csv
+/data/*.tmp

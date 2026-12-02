@@ -1,0 +1,8 @@
+type,key,amount
+monthly,2026-11,1500.00
+category,Bills,300.00
+category,Entertainment,150.00
+category,Food,400.00
+category,Others,200.00
+category,Shopping,200.00
+category,Transport,250.00
